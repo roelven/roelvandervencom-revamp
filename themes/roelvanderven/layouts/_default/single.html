@@ -1,27 +1,25 @@
 {{ define "main" }}
 <article class="post">
+  <header class="post-header">
+    {{ if not .Params.hideMeta }}
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- with .Params.tags }}
+      <span class="post-tags">{{ range $index, $tag := . }}{{ if $index }}, {{ end }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</span>
+      {{- end }}
+      {{- if .ReadingTime }}
+      <span class="reading-time">{{ .ReadingTime }} min read</span>
+      {{- end }}
+    </p>
+    {{ end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+
   {{ with .Params.image }}
   <div class="post-header-image">
-    {{- partial "image-processed.html" (dict "src" . "alt" $.Title "loading" "eager" "sizes" "(min-width: 680px) 680px, 100vw") -}}
+    {{- partial "image-processed.html" (dict "src" . "alt" $.Title "loading" "eager" "fetchpriority" "high" "sizes" "(min-width: 728px) 680px, calc(100vw - 48px)") -}}
   </div>
   {{ end }}
-
-  <header class="post-header">
-    <h1>{{ .Title }}</h1>
-    {{ if not .Params.hideMeta }}
-    <div class="post-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      {{ with .Params.tags }}
-      <span class="post-tags">
-        {{ range $index, $tag := . }}{{ if $index }}, {{ end }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
-      </span>
-      {{ end }}
-      {{ if .ReadingTime }}
-      <span class="reading-time">{{ .ReadingTime }} min read</span>
-      {{ end }}
-    </div>
-    {{ end }}
-  </header>
 
   <div class="post-content">
     {{ .Content }}
@@ -29,7 +27,7 @@
 
   {{ with .Params.mastodon_url }}
   <div class="mastodon-link">
-    <a href="{{ . }}" class="external-link">Discuss on Mastodon →</a>
+    <a href="{{ . }}" class="strong-link">Discuss on Mastodon <span aria-hidden="true">→</span></a>
   </div>
   {{ end }}
 </article>

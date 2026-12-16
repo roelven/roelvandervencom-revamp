@@ -1,10 +1,27 @@
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; {{ now.Year }} {{ .Site.Params.author }}</p>
-    <nav class="footer-nav">
-      {{ with .Site.Params.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
-      {{ with .Site.Params.github }}<a href="{{ . }}">GitHub</a>{{ end }}
-      {{ with .Site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}
+<footer id="hi" class="site-footer">
+  <div class="container site-footer-inner">
+    <div class="footer-cta">
+      <h2 class="footer-heading">If any of this resonates, say hi<span class="signal">.</span></h2>
+      <a class="pill pill--primary" href="mailto:hello@roelvanderven.com">hello@roelvanderven.com</a>
+    </div>
+    <nav class="archive-nav" aria-label="Archive">
+      <span class="meta-label">archive</span>
+      <a href="{{ "/posts/" | relURL }}">All posts</a>
+      <a href="{{ "/tags/" | relURL }}">Tags</a>
+      <a href="{{ "/photos/" | relURL }}">Photos</a>
+      <a href="{{ "/stills/" | relURL }}">Stills</a>
+      <a href="{{ "/now/" | relURL }}">Now</a>
+      <a href="{{ "/about/" | relURL }}">About</a>
     </nav>
+    <div class="footer-bottom">
+      <span>&copy; {{ now.Year }} {{ .Site.Params.author }} · Falkensee, Berlin</span>
+      <span class="footer-links">
+        {{ with .Site.Params.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
+        {{ with .Site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+        {{ with .Site.Params.linkedin }}<a href="{{ . }}" rel="me">LinkedIn</a>{{ end }}
+        <a href="{{ "feed.xml" | relURL }}">RSS</a>
+        <a href="{{ "/agents.md" | relURL }}">agents.md</a>
+      </span>
+    </div>
   </div>
 </footer>

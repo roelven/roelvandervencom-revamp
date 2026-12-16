@@ -29,13 +29,13 @@ enableGitInfo = false
     [markup.goldmark.extensions]
       typographer = true
   [markup.highlight]
-    style = "github"
+    style = "github-dark"  # code blocks sit on ink
     lineNos = false
     codeFences = true
 
 # Output formats
 [outputs]
-  home = ["HTML", "RSS", "LLMsTxt", "LLMsFullTxt"]
+  home = ["HTML", "RSS", "LLMsTxt", "LLMsFullTxt", "Agents"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML"]
   term = ["HTML"]
@@ -54,6 +54,24 @@ enableGitInfo = false
     baseName = "llms-full"
     isPlainText = true
     notAlternative = true
+  # /agents.md: who Roel is, for agents. Rendered from data/agent.yaml.
+  [outputFormats.Agents]
+    mediatype = "text/markdown"
+    baseName = "agents"
+    isPlainText = true
+    notAlternative = true
+  # Markdown twin of a page, at /<section>/<slug>/index.md
+  [outputFormats.Markdown]
+    mediatype = "text/markdown"
+    baseName = "index"
+    isPlainText = true
+
+# Markdown twins for posts, about and now
+[[cascade]]
+  outputs = ["HTML", "Markdown"]
+  [cascade.target]
+    path = "{/posts/**,/about,/now}"
+    kind = "page"
 
 # Site parameters
 [params]
@@ -63,7 +81,7 @@ enableGitInfo = false
   # Social links
   mastodon = "https://social.lol/@roel"
   github = "https://github.com/roelven"
-  linkedin = "https://linkedin.com/in/roelvanderven"
+  linkedin = "https://www.linkedin.com/in/roel-van-der-ven/"
 
   # Content settings
   maxHomeItems = 10

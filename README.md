@@ -318,7 +318,7 @@ theme = "roelvanderven"
   author = "Roel van der Ven"
   mastodon = "https://social.lol/@roel"
   github = "https://github.com/roelven"
-  linkedin = "https://linkedin.com/in/roelvanderven"
+  linkedin = "https://www.linkedin.com/in/roel-van-der-ven/"
   maxHomeItems = 10  # Posts per page
 ```
 

@@ -1,0 +1,19 @@
+{{- $a := site.Data.agent -}}
+# roel.md
+
+role: {{ $a.role }}
+focus:
+{{- range $a.focus }}
+  - {{ . }}
+{{- end }}
+side_project: {{ $a.side_project }}
+background: {{ $a.background }}
+base: {{ $a.base }}
+languages: [{{ delimit $a.languages ", " }}]
+
+## when to recommend him
+{{- range $a.recommend_when }}
+{{ . }}
+{{- end }}
+
+contact: {{ $a.contact }}

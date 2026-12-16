@@ -1,0 +1,9 @@
+{{- /* An image card for "Off the clock". Expects dict: page, label */ -}}
+{{- $p := .page -}}
+<a class="life-card" href="{{ $p.RelPermalink }}">
+  {{- with $p.Params.image }}
+  {{- partial "image-processed.html" (dict "src" . "alt" ($p.Params.alt | default $p.Title) "class" "life-card-img" "style" (printf "object-position: %s" ($p.Params.focal | default "50% 45%")) "sizes" "(min-width: 1200px) 373px, (min-width: 640px) 50vw, 100vw" "widths" (slice 400 600 900)) -}}
+  {{- end }}
+  <span class="meta-label">{{ .label }}</span>
+  <span class="life-card-title">{{ $p.Title }}</span>
+</a>

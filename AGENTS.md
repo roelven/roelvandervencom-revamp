@@ -28,13 +28,16 @@ Three content sections, each with distinct frontmatter and templates:
 
 ## Architecture
 
-- **Theme**: `themes/roelvanderven/` — all layouts, partials, and CSS live here. Single CSS file at `assets/css/main.css` (no preprocessor, no JS framework).
-- **Templates**: Section-specific overrides in `layouts/photos/` and `layouts/stills/`; default templates in `layouts/_default/`. Card partials (`post-card`, `still-card`, `photo-card`, `cameo-card`) render content on listing pages.
-- **Home page** (`layouts/index.html`): Mixed feed of all content types, each rendered with its own card partial.
+- **Theme**: `themes/roelvanderven/`, the "Shared Context" design. All layouts, partials, and CSS live here. CSS is two files, concatenated and minified in `partials/head.html`: `assets/css/tokens.css` (colors, type scale, spacing, radii, `@font-face`) and `assets/css/main.css` (components). No preprocessor, no JS framework. The only JavaScript is the homepage Human/Agent reader toggle (inline in `index.html` and `head.html`) plus the analytics script.
+- **Fonts**: self-hosted in `static/fonts/` (Inter Tight 700, JetBrains Mono 400/500; licenses in `static/fonts/LICENSES.md`). Body text uses `system-ui` to stay under the page-weight budget. Never load fonts from Google Fonts.
+- **Homepage data**: copy that changes lives in `data/`: `numbers.yaml` (before → after cards), `timeline.yaml`, `now.yaml` (the four Now cards and the "updated" month) and `agent.yaml` (the Agent panel and `/agents.md`). Update these instead of the template.
+- **Templates**: Section-specific overrides in `layouts/photos/` and `layouts/stills/`; default templates in `layouts/_default/`. `post-row` renders a post as one row (date, title, tags) on the homepage, `/posts/` and tag pages; `still-card`, `photo-card` and `cameo-card` render the photos and stills lists. Tag pages use `_default/list.html`; the tag index uses `taxonomy/tag.terms.html`.
+- **Home page** (`layouts/index.html`): fixed sections in this order: hero with reader card (`#top`), three doors (`#work`), dark numbers band (`#numbers`), latest 5 posts (`#writing`), the "On stage" signal block, Now cards (`#now`), Off the clock photos (`#life`). The footer is `#hi`. The header nav links to these IDs.
+- **Agent layer**: `/agents.md` (output format `Agents`, template `index.agents.md`), `/llms.txt`, `/llms-full.txt`, and a Markdown twin of every post plus about and now at `<page URL>index.md` (output format `Markdown`, template `_default/single.markdown.md`, enabled by the `[[cascade]]` block in `hugo.toml`). nginx serves `.md` as `text/markdown; charset=utf-8`.
 - **Permalinks**: `/:section/:slug/` (e.g., `/posts/my-article/`).
 - **RSS**: Output as `feed.xml` (not the Hugo default `index.xml`).
 - **Shortcodes**: `youtube` and `vimeo` for video embeds.
-- **Images**: Stored in `static/images/{photos,stills}/`.
+- **Images**: Stored in `assets/images/{photos,stills,posts}/` and processed to responsive WebP by `partials/image-processed.html`. The homepage avatar is `assets/images/avatar.jpg`. Photo cards on the homepage crop to 4:3; set `focal` in a photo's frontmatter (a CSS `object-position`, default `50% 45%`) to move the crop.
 
 ## Deployment
 

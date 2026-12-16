@@ -1,14 +1,14 @@
+{{- $home := .IsHome -}}
 <header class="site-header">
-  <div class="container">
-    <a href="{{ "/" | relURL }}" class="site-title">{{ .Site.Title }}</a>
-    <nav class="site-nav">
-      <a href="{{ "/about/" | relURL }}">About</a>
-      <a href="{{ "/now/" | relURL }}">Now</a>
-      <a href="{{ "/posts/" | relURL }}">Posts</a>
-      <a href="{{ "/stills/" | relURL }}">Stills</a>
-      <a href="{{ "/photos/" | relURL }}">Photos</a>
-      <a href="{{ "/tags/" | relURL }}">Tags</a>
-      <a href="{{ "feed.xml" | relURL }}">RSS</a>
+  <div class="container site-header-inner">
+    <a href="{{ "/" | relURL }}" class="wordmark"{{ if $home }} aria-current="page"{{ end }}>roel van der ven<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ if $home }}#work{{ else }}{{ "/#work" | relURL }}{{ end }}">Work</a>
+      <a href="{{ if $home }}#writing{{ else }}{{ "/posts/" | relURL }}{{ end }}">Writing</a>
+      <a href="{{ if $home }}#now{{ else }}{{ "/now/" | relURL }}{{ end }}">Now</a>
+      <a href="{{ if $home }}#life{{ else }}{{ "/#life" | relURL }}{{ end }}">Off the clock</a>
+      <a href="#hi">Say hi</a>
+      <a href="{{ "/agents.md" | relURL }}" class="chip chip--strong" type="text/markdown">agents.md</a>
     </nav>
   </div>
 </header>

@@ -31,7 +31,7 @@ When I'm not working or tinkering with my infrastructure, I'm likely baking sour
 ## Get in Touch
 
 - **Mastodon**: [@roel@social.lol](https://social.lol/@roel)
-- **LinkedIn**: [roelvanderven](https://linkedin.com/in/roelvanderven)
+- **LinkedIn**: [roel-van-der-ven](https://www.linkedin.com/in/roel-van-der-ven/)
 - **GitHub**: [roelven](https://github.com/roelven)
 
 hello [at] roelvanderven.com

@@ -10,9 +10,9 @@
 {{ $posts := where .Site.RegularPages "Section" "posts" -}}
 {{ $stills := where .Site.RegularPages "Section" "stills" -}}
 {{ $photos := where .Site.RegularPages "Section" "photos" -}}
-- [Posts]({{ "posts/" | absURL }}) ({{ len $posts }} articles): Blog posts on product management, technology, and personal reflections.
-- [Stills]({{ "stills/" | absURL }}) ({{ len $stills }} entries): Curated movie and TV screenshots.
-- [Photos]({{ "photos/" | absURL }}) ({{ len $photos }} entries): Photography and personal photos.
+- [Posts]({{ "posts/" | absURL }}) ({{ len $posts }} articles): Writing on platforms as products, how AI agents change the way teams work, shared context, privacy, and occasionally bread.
+- [Stills]({{ "stills/" | absURL }}) ({{ len $stills }} entries): Frames from films and TV that Roel keeps thinking about.
+- [Photos]({{ "photos/" | absURL }}) ({{ len $photos }} entries): Life off the clock: sourdough, runs, travel, and photos of Roel found around the web.
 
 ## All Posts
 
@@ -38,5 +38,6 @@
 
 ## Key Links
 
+- [agents.md]({{ "agents.md" | absURL }})
 - [About]({{ "about/" | absURL }})
 - [RSS Feed]({{ "feed.xml" | absURL }})

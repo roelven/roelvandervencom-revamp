@@ -1,31 +1,137 @@
 {{ define "main" }}
-<section class="intro">
-  {{ with .Content }}
-    {{ . }}
-  {{ else }}
-    <p>{{ .Site.Params.description }}</p>
-  {{ end }}
+{{- $avatar := resources.Get "images/avatar.jpg" -}}
+
+<section id="top" class="container hero" aria-labelledby="hero-h">
+  <div class="hero-copy">
+    <p class="eyebrow">Product lead · Platforms, AI &amp; organizational change · Berlin</p>
+    <h1 id="hero-h" class="hero-title">I untangle the systems everyone else works around<span class="signal">.</span></h1>
+    <p class="lead">Nine years at Spotify, an engineer before that. I work where platforms, teams and AI agents need the same context to get anything done, and I write about what I learn on the way.</p>
+    <div class="actions">
+      <a class="pill pill--primary" href="#work">See what I've built <span aria-hidden="true">→</span></a>
+      <a class="pill" href="#writing">Read the latest</a>
+    </div>
+  </div>
+
+  <div class="reader" aria-label="About Roel, for two kinds of readers" role="region">
+    <div class="reader-head">
+      <span class="reader-label">Reading as<span class="nojs-only"> a human, then an agent</span></span>
+      <div class="reader-toggle" role="group" aria-label="Choose a reader">
+        <button type="button" data-reader-set="human" aria-pressed="true">Human</button>
+        <button type="button" data-reader-set="agent" aria-pressed="false">Agent</button>
+      </div>
+    </div>
+    <div class="reader-human">
+      {{- partial "image-processed.html" (dict "src" "images/avatar.jpg" "alt" "Illustrated portrait of Roel: bald, full beard, wide grin" "class" "reader-avatar" "loading" "eager" "fetchpriority" "high" "sizes" "(min-width: 960px) 440px, calc(100vw - 88px)" "widths" (slice 480 768)) -}}
+      <ul class="reader-rows">
+        <li><span class="meta-label">day</span><span>Product strategy for who gets access to what at Spotify, across markets, plans and ages.</span></li>
+        <li><span class="meta-label">also</span><span>Leading the AI practice for User Platform: personal agents, shared context, agentic development.</span></li>
+        <li><span class="meta-label">home</span><span>Sourdough, a homelab, runs in the woods near Falkensee.</span></li>
+      </ul>
+    </div>
+    <pre class="reader-agent" aria-label="roel.md, the machine-readable profile">{{ partial "agent-profile.txt" . }}</pre>
+  </div>
 </section>
 
-<section class="recent-posts">
-  <h2>Recent</h2>
-  {{ $posts := where .Site.RegularPages "Section" "ne" "" }}
-  {{ $posts = where $posts "Params.excludeFromFeed" "ne" true }}
-  {{ $paginator := .Paginate $posts }}
-  {{ range $paginator.Pages }}
-    {{ if eq .Section "stills" }}
-      {{- partial "still-card.html" . -}}
-    {{ else if and (eq .Section "photos") (eq .Params.type "cameo") }}
-      {{- partial "cameo-card.html" . -}}
-    {{ else if eq .Section "photos" }}
-      {{- partial "photo-card.html" . -}}
-    {{ else }}
-      {{- partial "post-card.html" . -}}
-    {{ end }}
-  {{ end }}
-
-  {{ if gt $paginator.TotalPages 1 }}
-  {{ template "_internal/pagination.html" . }}
-  {{ end }}
+<section id="work" class="container section" aria-labelledby="doors-h">
+  <h2 id="doors-h" class="eyebrow eyebrow--h">Three ways in</h2>
+  <div class="doors">
+    <a class="door" href="#numbers">
+      <span class="meta-label">01 · the work</span>
+      <span class="door-title">Platforms that other teams quietly depend on</span>
+      <span class="door-text">Authorization, metadata, podcast ingestion, creator tools. Products used by 700 million people that nobody should notice.</span>
+    </a>
+    <a class="door" href="#writing">
+      <span class="meta-label">02 · the thinking</span>
+      <span class="door-title">What AI does to how teams actually work</span>
+      <span class="door-text">Field notes from running agents at home and at work: voice profiles, project boards that talk back, meetings that could be prompts.</span>
+    </a>
+    <a class="door" href="#life">
+      <span class="meta-label">03 · the rest</span>
+      <span class="door-title">Bread, servers and a frozen lake</span>
+      <span class="door-text">Twenty years around music, two kids, two cats, and a habit of self-hosting things that probably didn't need it.</span>
+    </a>
+  </div>
 </section>
+
+<section id="numbers" class="band" aria-labelledby="num-h">
+  <div class="container band-inner">
+    <div class="band-head">
+      <h2 id="num-h" class="band-title">Things I made smaller<span class="signal">.</span></h2>
+      <p class="band-text">Most of my best work is subtraction: fewer flags, fewer systems, fewer people who need to ask for help.</p>
+    </div>
+    <ul class="numbers">
+      {{- range site.Data.numbers }}
+      <li class="number">
+        <span class="number-value">{{ with .value }}{{ . }}{{ else }}{{ .before }}<span class="signal arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span>{{ .after }}{{ end }}</span>
+        <span class="number-label">{{ .label }}</span>
+      </li>
+      {{- end }}
+    </ul>
+    <ol class="timeline" aria-label="Career timeline">
+      {{- range site.Data.timeline }}
+      <li{{ if .current }} class="is-current" aria-current="true"{{ end }}>{{ .year }} {{ .name }}</li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section id="writing" class="container section section--top writing" aria-labelledby="w-h">
+  <div class="writing-intro">
+    <h2 id="w-h" class="section-title">Lately on my mind</h2>
+    <p class="muted">Mostly AI and how work changes around it, sometimes privacy, occasionally bread.</p>
+    <a class="strong-link" href="{{ "/posts/" | relURL }}">All posts <span aria-hidden="true">→</span></a>
+  </div>
+  {{- $posts := where site.RegularPages "Section" "posts" }}
+  {{- $posts = where $posts "Params.excludeFromFeed" "ne" true }}
+  <ul class="post-rows">
+    {{- range first 5 $posts.ByDate.Reverse }}
+    {{ partial "post-row.html" . }}
+    {{- end }}
+  </ul>
+</section>
+
+<section class="container section" aria-labelledby="talk-h">
+  <div class="stage">
+    <div class="stage-copy">
+      <p class="eyebrow eyebrow--ink">On stage · When Roles Blur, Berlin, 2025</p>
+      <h2 id="talk-h" class="stage-title"><a href="{{ "/posts/ai-cant-do-what-you-think-it-can/" | relURL }}">“AI can do a lot. It can't do what you think it can.”</a></h2>
+      <p class="stage-text">Why AI scales output much faster than it scales trust or coherence in products used by millions, and what teams can do about that gap.</p>
+    </div>
+    <a class="pill pill--primary" href="mailto:hello@roelvanderven.com?subject=Speaking%20invitation">Invite me to speak</a>
+  </div>
+</section>
+
+<section id="now" class="container section" aria-labelledby="now-h">
+  <div class="section-head">
+    <h2 id="now-h" class="section-title">Now</h2>
+    <span class="meta-label">updated {{ site.Data.now.updated }}</span>  </div>
+  <ul class="now-cards">
+    {{- range site.Data.now.cards }}
+    <li class="card now-card">
+      <span class="meta-label">{{ .label }}</span>
+      <span>{{ with .link }}<a class="strong-link" href="{{ .url }}">{{ .text }}</a>: {{ end }}{{ .text }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<section id="life" class="container section" aria-labelledby="life-h">
+  <h2 id="life-h" class="section-title">Off the clock</h2>
+  {{- $photography := where (where site.RegularPages "Section" "photos") "Params.type" "photography" }}
+  {{- $lake := site.GetPage "/photos/running-on-frozen-lake-berlin" }}
+  {{- $newestPhoto := index (where $photography.ByDate.Reverse "RelPermalink" "ne" (cond (ne $lake nil) $lake.RelPermalink "")) 0 }}
+  {{- $newestStill := index (where site.RegularPages "Section" "stills").ByDate.Reverse 0 }}
+  <div class="life-cards">
+    {{- with $newestPhoto }}{{ partial "life-card.html" (dict "page" . "label" "photos") }}{{ end }}
+    {{- with $lake }}{{ partial "life-card.html" (dict "page" . "label" "photos") }}{{ end }}
+    {{- with $newestStill }}{{ partial "life-card.html" (dict "page" . "label" "stills · frames from films I keep thinking about") }}{{ end }}
+  </div>
+</section>
+
+<script>
+(function(){var r=document.documentElement,b=document.querySelectorAll('[data-reader-set]');
+function set(m,save){r.setAttribute('data-reader',m);for(var i=0;i<b.length;i++){b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-reader-set')===m))}if(save){try{localStorage.setItem('reader',m)}catch(e){}}}
+set(r.getAttribute('data-reader')||'human',false);
+for(var i=0;i<b.length;i++){b[i].addEventListener('click',function(){set(this.getAttribute('data-reader-set'),true)})}})();
+</script>
 {{ end }}

@@ -1,0 +1,9 @@
+<li>
+  <a class="post-row" href="{{ .RelPermalink }}">
+    <time class="post-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <span class="post-row-title">{{ .Title }}</span>
+    {{- with .Params.tags }}
+    <span class="post-row-tags">{{ delimit (first 2 .) " · " }}</span>
+    {{- end }}
+  </a>
+</li>

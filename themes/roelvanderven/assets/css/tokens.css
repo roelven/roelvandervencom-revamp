@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Shared Context · design tokens for roelvanderven.com
+   Source of truth: the "Style guide: Shared Context" canvas.
+   Drop in at themes/roelvanderven/assets/css/tokens.css and load it
+   before main.css (see BUILD-BRIEF.md, step 2).
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, Latin subset, woff2) ----------
+   Page-weight budget (under 100 KB excluding images) forced two cuts,
+   in the order BUILD-BRIEF.md step 2 asks for:
+   1. Inter Tight 600 dropped: display type uses 700 everywhere.
+   2. Inter (body, 48 KB variable) dropped: body text uses system-ui.
+   To bring Inter back, restore its @font-face and the preload in
+   partials/head.html, and put "Inter" first in --font-body. */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/fonts/inter-tight-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Color: raw palette ---------- */
+  --lichen: #EEF0EB;      /* page ground */
+  --paper: #FFFFFF;       /* cards */
+  --ink: #121614;         /* text, dark bands, primary buttons */
+  --ink-soft: #2A302C;    /* lead paragraphs */
+  --moss: #4A524D;        /* meta text, 7:1 on lichen */
+  --forest: #2D5A4C;      /* links on light grounds */
+  --signal: #E8501E;      /* change markers: arrows, cursor, full stops, one block per page */
+  --hairline: #CDD3CC;    /* separators, card borders */
+  --slot: #DDE2DA;        /* image placeholders, agent text on ink */
+  --ink-line: #2E3531;    /* separators on ink */
+  --ink-muted: #B9C2BC;   /* secondary text on ink */
+
+  /* ---------- Color: roles ---------- */
+  --color-bg: var(--lichen);
+  --color-surface: var(--paper);
+  --color-text: var(--ink);
+  --color-text-lead: var(--ink-soft);
+  --color-text-secondary: var(--moss);
+  --color-link: var(--forest);
+  --color-link-hover: var(--ink);
+  --color-accent: var(--signal);
+  --color-border: var(--hairline);
+  --color-border-strong: var(--ink);
+  --color-inverse-bg: var(--ink);
+  --color-inverse-text: var(--lichen);
+  --color-inverse-muted: var(--ink-muted);
+  --color-inverse-border: var(--ink-line);
+  --color-code-bg: var(--ink);
+  --color-code-text: var(--slot);
+  --color-focus: var(--signal);
+
+  /* Rule: --signal is never body text on --lichen or --paper (3:1).
+     On --signal, text is always --ink (5:1). */
+
+  /* ---------- Typography ---------- */
+  --font-display: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: desktop values, fluid down to the phone value */
+  --text-display: clamp(44px, 6vw + 8px, 76px);  /* hero h1 */
+  --text-footer: clamp(40px, 5vw, 64px);         /* "say hi" */
+  --text-band: clamp(36px, 4vw + 8px, 52px);     /* dark band h2 */
+  --text-section: clamp(32px, 3vw + 8px, 44px);  /* section h2 */
+  --text-number: clamp(44px, 4vw + 8px, 56px);   /* before → after numbers */
+  --text-door: clamp(23px, 1.5vw + 8px, 28px);   /* door card titles */
+  --text-title: 23px;                            /* post row titles */
+  --text-lead: clamp(18px, 1vw + 8px, 21px);     /* hero and section leads */
+  --text-body: 17px;                             /* UI body */
+  --text-article: 19px;                          /* long reads */
+  --text-small: 16px;                            /* card body */
+  --text-ui: 15px;                               /* nav */
+  --text-meta: 13px;                             /* mono labels, dates */
+  --text-micro: 12px;                            /* mono captions */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.02;   /* display */
+  --leading-heading: 1.15;
+  --leading-body: 1.55;
+  --leading-article: 1.65;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-meta: 0.04em;  /* uppercase mono labels */
+
+  /* ---------- Spacing ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-3xl: 56px;
+  --space-4xl: 72px;
+  --space-section: clamp(56px, 6vw, 88px);  /* between sections */
+
+  /* ---------- Layout ---------- */
+  --full-width: 1200px;     /* container */
+  --content-width: 680px;   /* article measure */
+  --gutter: 24px;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 12px;        /* images inside cards */
+  --radius-md: 16px;        /* small cards, photos */
+  --radius-lg: 20px;        /* large cards, number grid */
+  --radius-xl: 24px;        /* the one signal block */
+  --radius-pill: 999px;     /* buttons, chips, toggle */
+
+  --border: 1px solid var(--color-border);
+  --border-strong: 1px solid var(--color-border-strong);
+
+  /* ---------- Controls ---------- */
+  --tap-min: 48px;          /* buttons and links styled as buttons */
+  --toggle-min: 36px;       /* segmented toggle inside a 44px track */
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+  }
+}

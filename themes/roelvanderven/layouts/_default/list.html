@@ -1,19 +1,24 @@
 {{ define "main" }}
-<article class="page">
+<article class="page page--list">
   <header class="page-header">
-    <h1>{{ .Title }}</h1>
+    {{- if eq .Kind "term" }}
+    <p class="eyebrow">Tagged</p>
+    <h1 class="page-title">{{ .Data.Term | default .Title }}</h1>
+    {{- else }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- end }}
     {{ with .Content }}
       <div class="page-intro">{{ . }}</div>
     {{ end }}
   </header>
 
-  <section class="post-list">
-    {{ $posts := where .Pages "Params.excludeFromFeed" "ne" true }}
-    {{ $paginator := .Paginate $posts }}
+  {{ $posts := where .Pages "Params.excludeFromFeed" "ne" true }}
+  {{ $paginator := .Paginate $posts }}
+  <ul class="post-rows">
     {{ range $paginator.Pages }}
-      {{- partial "post-card.html" . -}}
+      {{- partial "post-row.html" . -}}
     {{ end }}
-  </section>
+  </ul>
 
   {{ if gt .Paginator.TotalPages 1 }}
   {{ template "_internal/pagination.html" . }}

@@ -1,6 +1,8 @@
 {{- $src := .src -}}
 {{- $alt := .alt | default "" -}}
 {{- $class := .class | default "" -}}
+{{- $style := .style | default "" -}}
+{{- $fetchpriority := .fetchpriority | default "" -}}
 {{- $loading := .loading | default "lazy" -}}
 {{- $sizes := .sizes | default "100vw" -}}
 {{- $widths := .widths | default (slice 480 768 1200) -}}
@@ -46,8 +48,10 @@
       loading="{{ $loading }}"
       decoding="async"
       {{- with $class }} class="{{ . }}"{{ end -}}
+      {{- with $style }} style="{{ . | safeCSS }}"{{ end -}}
+      {{- with $fetchpriority }} fetchpriority="{{ . }}"{{ end -}}
     >
   </picture>
 {{- else -}}
-  <img src="{{ $src }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}>
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
 {{- end -}}

@@ -1,0 +1,6 @@
+updated: "[MONTH 2026]"   # Roel fills this in
+cards:
+  - { label: work, text: "Building a shared platform for safety policies and age-based access across Spotify features." }
+  - { label: ai, text: "Shared context between colleagues and their agents. Looking for places to talk about it." }
+  - { label: side, text: "EU VAT ID checks built agent-first, so software can sign up, get a key and subscribe on its own.", link: { text: "giltiq.de", url: "https://giltiq.de" } }
+  - { label: always, text: "Music, sourdough and runs in the woods." }

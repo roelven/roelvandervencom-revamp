@@ -1,0 +1,7 @@
+- { year: 2005, name: "Bright Magazine" }
+- { year: 2007, name: "Last.fm" }
+- { year: 2009, name: "Music & Bits" }
+- { year: 2010, name: "SoundCloud" }
+- { year: 2014, name: "tape.tv" }
+- { year: 2015, name: "Styla" }
+- { year: 2017, name: "Spotify, still here", current: true }

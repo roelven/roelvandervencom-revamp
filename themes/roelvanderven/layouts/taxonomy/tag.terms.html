@@ -1,16 +1,14 @@
 {{ define "main" }}
-<article class="page">
+<article class="page page--list">
   <header class="page-header">
-    <h1>{{ .Title }}</h1>
-    <div class="page-intro">All tags across the site.</div>
+    <h1 class="page-title">Tags</h1>
+    <div class="page-intro">Every tag across the site, most used first.</div>
   </header>
 
-  <div class="tag-cloud">
-    {{ range .Data.Terms.Alphabetical }}
-      <span class="tag-item">
-        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> ({{ .Count }})
-      </span>
+  <ul class="chips">
+    {{ range .Data.Terms.ByCount }}
+      <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Name }} <span class="chip-count">{{ .Count }}</span></a></li>
     {{ end }}
-  </div>
+  </ul>
 </article>
 {{ end }}
