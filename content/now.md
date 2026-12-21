@@ -15,7 +15,7 @@ This is a /now page. A snapshot of what's going on, what I'm thinking about, and
 
 ### Life
 
-It's getting dark in Brandenburg, which complicates going for a run in the early morning because the boars will still be out. Lately the weekends are slower: cleaning up now that much of the renovations are done, and making a real effort to recover from the week. I’m noticing we’re all tired but looking forward to the Christmas break!
+It's getting dark around Berlin, which complicates going for a run in the early morning because the boars will still be out. Lately the weekends are slower: cleaning up now that much of the renovations are done, and making a real effort to recover from the week. I’m noticing we’re all tired but looking forward to the Christmas break!
 
 ### Work
 
