@@ -151,7 +151,7 @@ a[href^="http"]:not([href*="roelvanderven.com"])::after {
   font-size: 0.875rem;
 }
 
-.site-nav .nav-pill {
+.nav-pill {
   border: 1px solid var(--color-text);
   border-radius: 999px;
   padding: 3px 12px;
@@ -999,3 +999,18 @@ picture:has(.photo-full-bleed) {
 }
 .contact-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
 .home section.home-contact { margin-bottom: 0; }
+
+/* Footer hello */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+.footer-hello { color: var(--color-text); }
+.site-footer .nav-pill { color: var(--color-text); text-decoration: none; font-size: 0.875rem; }
+.site-footer .nav-pill:hover { background: var(--color-text); color: #fff; }
+
+/* Long URLs in photo and cameo captions must wrap, or they widen the page on mobile */
+.photo-card, .cameo-card, .cameo-content, .post-content { overflow-wrap: anywhere; min-width: 0; }

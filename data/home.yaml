@@ -3,7 +3,7 @@
 
 hero:
   eyebrow: "Roel van der Ven · Product at Spotify · Berlin"
-  headline: "I lead teams through AI problems nobody has a playbook for yet"
+  headline: "I lead teams through platform & AI problems nobody has a playbook for yet"
   lede: "Twenty years building for the web, the last nine at Spotify. I lead product for consumer authorization, used by four departments, and the AI practice for User Platform across six teams."
   photo: "images/photos/running-on-frozen-lake-berlin.jpeg"
   photo_alt: "Roel van der Ven running on a frozen lake in Berlin"
@@ -28,7 +28,7 @@ ways:
 
 built:
   title: "Things you can try"
-  intro: "Small, working things I built or helped build. Open them, poke at them."
+  intro: "Small, working things I built. Open them, poke at them."
   items:
     - name: "Giltiq"
       url: "https://giltiq.de"
@@ -42,10 +42,6 @@ built:
       url: "https://github.com/roelven/planka-cli"
       label: "GitHub"
       text: "A command-line interface for Planka, for your shell or the agent of your choice."
-    - name: "save-to-spotify"
-      url: "https://github.com/spotify/save-to-spotify"
-      label: "GitHub"
-      text: "An open source Spotify tool I helped build."
 
 smaller:
   title: "Things I made smaller"
