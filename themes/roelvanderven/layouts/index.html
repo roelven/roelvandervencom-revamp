@@ -1,31 +1,145 @@
 {{ define "main" }}
-<section class="intro">
-  {{ with .Content }}
-    {{ . }}
-  {{ else }}
-    <p>{{ .Site.Params.description }}</p>
-  {{ end }}
+{{ $d := site.Data.home }}
+
+<section class="home-hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">{{ $d.hero.eyebrow }}</p>
+    <h1 class="hero-title">{{ $d.hero.headline }}<span class="dot">.</span></h1>
+    <p class="hero-lede">{{ $d.hero.lede }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="#built">See what I've built <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#writing">Read the latest</a>
+    </div>
+  </div>
+  <aside class="intro-card">
+    <div class="intro-photo">
+      {{ partial "image-processed.html" (dict "src" $d.hero.photo "alt" $d.hero.photo_alt "loading" "eager" "sizes" "(min-width: 900px) 360px, 100vw" "widths" (slice 480 768)) }}
+    </div>
+    <dl class="intro-facts">
+      {{ range $d.hero.card }}
+      <dt>{{ .label }}</dt><dd>{{ .text }}</dd>
+      {{ end }}
+    </dl>
+  </aside>
 </section>
 
-<section class="recent-posts">
-  <h2>Recent</h2>
-  {{ $posts := where .Site.RegularPages "Section" "ne" "" }}
-  {{ $posts = where $posts "Params.excludeFromFeed" "ne" true }}
-  {{ $paginator := .Paginate $posts }}
-  {{ range $paginator.Pages }}
-    {{ if eq .Section "stills" }}
-      {{- partial "still-card.html" . -}}
-    {{ else if and (eq .Section "photos") (eq .Params.type "cameo") }}
-      {{- partial "cameo-card.html" . -}}
-    {{ else if eq .Section "photos" }}
-      {{- partial "photo-card.html" . -}}
-    {{ else }}
-      {{- partial "post-card.html" . -}}
+<section class="home-ways wrap" id="work">
+  <h2 class="kicker-title">Three ways in</h2>
+  <div class="grid-3">
+    {{ range $d.ways }}
+    <article class="card">
+      <p class="mono-small">{{ .kicker }}</p>
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </article>
     {{ end }}
-  {{ end }}
+  </div>
+</section>
 
-  {{ if gt $paginator.TotalPages 1 }}
-  {{ template "_internal/pagination.html" . }}
-  {{ end }}
+<section class="home-built wrap" id="built">
+  <div class="section-head">
+    <h2 class="section-title">{{ $d.built.title }}<span class="dot">.</span></h2>
+    <p class="section-note">{{ $d.built.intro }}</p>
+  </div>
+  <div class="grid-4">
+    {{ range $d.built.items }}
+    <a class="card card-link" href="{{ .url }}">
+      <p class="mono-small">{{ .label }}</p>
+      <h3>{{ .name }}</h3>
+      <p>{{ .text }}</p>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+<section class="home-smaller">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">{{ $d.smaller.title }}<span class="dot">.</span></h2>
+      <p class="section-note">{{ $d.smaller.note }}</p>
+    </div>
+    <div class="stats">
+      {{ range $d.smaller.stats }}
+      <div class="stat">
+        <p class="stat-value">{{ with .value }}{{ . }}{{ else }}{{ .from }}<span class="arrow" aria-label="to">→</span>{{ .to }}{{ end }}</p>
+        <p class="stat-text">{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    <p class="timeline mono-small">
+      {{ range $d.smaller.timeline }}<span>{{ . }}</span>{{ end }}<span class="timeline-now">{{ $d.smaller.timeline_now }}</span>
+    </p>
+  </div>
+</section>
+
+<section class="home-writing wrap" id="writing">
+  <div class="writing-intro">
+    <h2 class="section-title">{{ $d.writing.title }}</h2>
+    <p>{{ $d.writing.intro }}</p>
+    <p><a class="link-arrow" href="{{ "/posts/" | relURL }}">All posts →</a></p>
+  </div>
+  <ol class="writing-list">
+    {{ $posts := where (where site.RegularPages "Section" "posts") "Params.excludeFromFeed" "ne" true }}
+    {{ $pinned := where $posts "Params.slug" $d.writing.pinned }}
+    {{ $rest := first (sub $d.writing.count (len $pinned)) (complement $pinned $posts.ByDate.Reverse) }}
+    {{ range ($pinned | append $rest) }}
+    <li>
+      <time class="mono-small" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Params.tags }}<span class="mono-small tags">{{ delimit (first 2 .) " · " }}</span>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="home-talk wrap">
+  <div class="talk-card">
+    <div>
+      <p class="eyebrow">{{ $d.talk.eyebrow }}</p>
+      <h2>{{ $d.talk.title }}</h2>
+      <p>{{ $d.talk.text }}</p>
+    </div>
+    <a class="btn btn-dark" href="mailto:{{ $d.contact.email }}?subject=Speaking">{{ $d.talk.button }}</a>
+  </div>
+</section>
+
+<section class="home-now wrap">
+  <h2 class="section-title">Now <span class="mono-small">updated {{ $d.now.updated }}</span></h2>
+  <div class="grid-4">
+    {{ range $d.now.items }}
+    <div class="card card-small">
+      <p class="mono-small">{{ .label }}</p>
+      <p>{{ with .html }}{{ . | safeHTML }}{{ else }}{{ .text }}{{ end }}</p>
+    </div>
+    {{ end }}
+  </div>
+  <p><a class="link-arrow" href="{{ "/now/" | relURL }}">More on the /now page →</a></p>
+</section>
+
+<section class="home-offclock wrap">
+  <h2 class="section-title">{{ $d.offclock.title }}</h2>
+  <div class="grid-3">
+    {{ range $d.offclock.photos }}
+    {{ $cap := .caption }}
+    {{ with site.GetPage .page }}
+    <a class="tile" href="{{ .RelPermalink }}">
+      {{ partial "image-processed.html" (dict "src" .Params.image "alt" .Title "sizes" "(min-width: 900px) 360px, 100vw" "widths" (slice 480 768)) }}
+      <span class="tile-caption">{{ $cap }}</span>
+    </a>
+    {{ end }}
+    {{ end }}
+    {{ with first 1 (where site.RegularPages "Section" "stills").ByDate.Reverse }}{{ range . }}
+    {{ $img := .Params.image }}{{ with .Params.images }}{{ $img = index . 0 }}{{ end }}
+    <a class="tile" href="{{ "/stills/" | relURL }}">
+      {{ partial "image-processed.html" (dict "src" $img "alt" .Title "sizes" "(min-width: 900px) 360px, 100vw" "widths" (slice 480 768)) }}
+      <span class="tile-caption">Stills: frames from films I keep thinking about</span>
+    </a>
+    {{ end }}{{ end }}
+  </div>
+</section>
+
+<section class="home-contact wrap">
+  <h2 class="contact-title">{{ $d.contact.title }}<span class="dot">.</span></h2>
+  <a class="btn btn-dark" href="mailto:{{ $d.contact.email }}">{{ $d.contact.email }}</a>
 </section>
 {{ end }}

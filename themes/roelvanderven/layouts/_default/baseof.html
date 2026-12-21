@@ -5,7 +5,7 @@
 </head>
 <body>
   {{- partial "header.html" . -}}
-  <main class="container">
+  <main class="{{ if .IsHome }}home{{ else }}container{{ end }}">
     {{- block "main" . }}{{- end }}
   </main>
   {{- partial "footer.html" . -}}

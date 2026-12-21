@@ -63,7 +63,7 @@ enableGitInfo = false
   # Social links
   mastodon = "https://social.lol/@roel"
   github = "https://github.com/roelven"
-  linkedin = "https://linkedin.com/in/roelvanderven"
+  linkedin = "https://www.linkedin.com/in/roel-van-der-ven/"
 
   # Content settings
   maxHomeItems = 10

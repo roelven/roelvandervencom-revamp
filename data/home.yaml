@@ -1,0 +1,106 @@
+# Homepage copy. Approved copy lives in the "Roel brand book" doc; keep this file in sync with it.
+# Rules: Berlin only, no dashes, no invented numbers.
+
+hero:
+  eyebrow: "Roel van der Ven · Product at Spotify · Berlin"
+  headline: "I lead teams through AI problems nobody has a playbook for yet"
+  lede: "Twenty years building for the web, the last nine at Spotify. I lead product for consumer authorization, used by four departments, and the AI practice for User Platform across six teams."
+  photo: "images/photos/running-on-frozen-lake-berlin.jpeg"
+  photo_alt: "Roel van der Ven running on a frozen lake in Berlin"
+  card:
+    - label: "day"
+      text: "Product strategy for who gets access to what at Spotify, across markets, plans and ages."
+    - label: "also"
+      text: "Leading the AI practice for User Platform: personal agents, shared context, agentic development."
+    - label: "home"
+      text: "Berlin, lake runs, homelab experiments and good food"
+
+ways:
+  - kicker: "01 · the work"
+    title: "Platforms that other teams quietly depend on"
+    text: "Authorization, metadata, podcast ingestion, creator tools. Products used by 700 million people that nobody should notice."
+  - kicker: "02 · the thinking"
+    title: "What AI does to how teams actually work"
+    text: "Field notes from running agents at home and at work: voice profiles, project boards that talk back, meetings that could be prompts."
+  - kicker: "03 · the rest"
+    title: "Bread, servers and a frozen lake"
+    text: "Dad, and twenty years deep in music. I also self-host things that never needed it."
+
+built:
+  title: "Things you can try"
+  intro: "Small, working things I built or helped build. Open them, poke at them."
+  items:
+    - name: "Giltiq"
+      url: "https://giltiq.de"
+      label: "giltiq.de"
+      text: "EU VAT ID checks, built agent-first, so software can sign up, get a key and subscribe on its own."
+    - name: "another-planka-mcp"
+      url: "https://github.com/roelven/another-planka-mcp"
+      label: "GitHub"
+      text: "A token-efficient MCP server for Planka, so AI agents can work on a project board without burning context."
+    - name: "planka-cli"
+      url: "https://github.com/roelven/planka-cli"
+      label: "GitHub"
+      text: "A command-line interface for Planka, for your shell or the agent of your choice."
+    - name: "save-to-spotify"
+      url: "https://github.com/spotify/save-to-spotify"
+      label: "GitHub"
+      text: "An open source Spotify tool I helped build."
+
+smaller:
+  title: "Things I made smaller"
+  note: "Most of my best work is subtraction: fewer flags, fewer systems, fewer people who need to ask for help."
+  stats:
+    - from: "57"
+      to: "4"
+      text: "configuration flags needed for a global feature launch at Spotify"
+    - from: "3"
+      to: "1"
+      text: "legacy metadata systems merged into one platform, now behind 20,000 data endpoints"
+    - value: "−65%"
+      text: "tokens per completed task after AGENTS.md files landed in every repo"
+    - from: "22k"
+      to: "1M"
+      text: "podcasts: a hard ingestion limit removed on the way to Spotify's first million"
+  timeline:
+    - "2005 Bright Magazine"
+    - "2007 Last.fm"
+    - "2009 Music & Bits"
+    - "2010 SoundCloud"
+    - "2014 tape.tv"
+    - "2015 Styla"
+  timeline_now: "2017 Spotify, still here"
+
+writing:
+  title: "Lately on my mind"
+  intro: "Mostly AI and how work changes around it, sometimes privacy, occasionally bread."
+  pinned: "teach-ai-to-write-like-you"
+  count: 5
+
+talk:
+  eyebrow: "On stage · When Roles Blur, Berlin, 2025"
+  title: "When AI ships faster than people can trust it"
+  text: "Why AI scales output much faster than it scales trust or coherence in products used by millions, and what teams can do about that gap."
+  button: "Invite me to speak"
+
+now:
+  updated: "December 2026"
+  items:
+    - label: "work"
+      text: "Building a shared platform for safety policies and age-based access across Spotify features."
+    - label: "ai"
+      text: "Shared context between colleagues and their agents. Looking for places to talk about it."
+    - label: "side"
+      html: '<a href="https://giltiq.de">giltiq.de</a>: EU VAT ID checks built agent-first, so software can sign up, get a key and subscribe on its own.'
+    - label: "always"
+      text: "Music, sourdough and runs in the woods."
+
+offclock:
+  title: "Off the clock"
+  photos:
+    - page: "/photos/sourdough-bread-baking"
+      caption: "Sourdough"
+
+contact:
+  title: "Say hello"
+  email: "hello@roelvanderven.com"

@@ -1,10 +1,23 @@
 <footer class="site-footer">
-  <div class="container">
-    <p>&copy; {{ now.Year }} {{ .Site.Params.author }}</p>
-    <nav class="footer-nav">
-      {{ with .Site.Params.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
-      {{ with .Site.Params.github }}<a href="{{ . }}">GitHub</a>{{ end }}
-      {{ with .Site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}
+  <div class="wrap">
+    <nav class="footer-archive" aria-label="Archive">
+      <span class="mono-small">archive</span>
+      <a href="{{ "/posts/" | relURL }}">All posts</a>
+      <a href="{{ "/tags/" | relURL }}">Tags</a>
+      <a href="{{ "/photos/" | relURL }}">Photos</a>
+      <a href="{{ "/stills/" | relURL }}">Stills</a>
+      <a href="{{ "/now/" | relURL }}">Now</a>
+      <a href="{{ "/about/" | relURL }}">About</a>
     </nav>
+    <div class="footer-bottom">
+      <p class="mono-small">&copy; {{ now.Year }} {{ .Site.Params.author }} · Berlin</p>
+      <nav class="footer-nav mono-small" aria-label="Elsewhere">
+        {{ with .Site.Params.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
+        {{ with .Site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+        {{ with .Site.Params.linkedin }}<a href="{{ . }}" rel="me">LinkedIn</a>{{ end }}
+        <a href="{{ "feed.xml" | relURL }}">RSS</a>
+        <a href="{{ "llms.txt" | relURL }}">llms.txt</a>
+      </nav>
+    </div>
   </div>
 </footer>
