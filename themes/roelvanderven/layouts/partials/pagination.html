@@ -1,0 +1,30 @@
+{{- $p := .Paginator -}}
+{{- if gt $p.TotalPages 1 -}}
+<nav class="pager" aria-label="Pagination">
+  {{- if $p.HasPrev }}
+  <a class="pager-step" href="{{ $p.Prev.URL }}" rel="prev">← Newer</a>
+  {{- else }}
+  <span class="pager-step is-off" aria-hidden="true">← Newer</span>
+  {{- end }}
+  <ol class="pager-pages">
+    {{- $cur := $p.PageNumber -}}
+    {{- $last := $p.TotalPages -}}
+    {{- $gap := false -}}
+    {{- range $p.Pagers -}}
+      {{- $n := .PageNumber -}}
+      {{- if or (eq $n 1) (eq $n $last) (and (ge $n (sub $cur 1)) (le $n (add $cur 1))) -}}
+        {{- $gap = false }}
+        <li>{{ if eq $n $cur }}<span class="pager-num is-current" aria-current="page">{{ $n }}</span>{{ else }}<a class="pager-num" href="{{ .URL }}">{{ $n }}</a>{{ end }}</li>
+      {{- else if not $gap -}}
+        {{- $gap = true }}
+        <li><span class="pager-gap" aria-hidden="true">…</span></li>
+      {{- end -}}
+    {{- end }}
+  </ol>
+  {{- if $p.HasNext }}
+  <a class="pager-step" href="{{ $p.Next.URL }}" rel="next">Older →</a>
+  {{- else }}
+  <span class="pager-step is-off" aria-hidden="true">Older →</span>
+  {{- end }}
+</nav>
+{{- end -}}

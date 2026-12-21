@@ -15,17 +15,6 @@ hero:
     - label: "home"
       text: "Berlin, lake runs, homelab experiments and good food"
 
-ways:
-  - kicker: "01 · the work"
-    title: "Platforms that other teams quietly depend on"
-    text: "Authorization, metadata, podcast ingestion, creator tools. Products used by 700 million people that nobody should notice."
-  - kicker: "02 · the thinking"
-    title: "What AI does to how teams actually work"
-    text: "Field notes from running agents at home and at work: voice profiles, project boards that talk back, meetings that could be prompts."
-  - kicker: "03 · the rest"
-    title: "Bread, servers and a frozen lake"
-    text: "Dad, and twenty years deep in music. I also self-host things that never needed it."
-
 built:
   title: "Things you can try"
   intro: "Small, working things I built. Open them, poke at them."

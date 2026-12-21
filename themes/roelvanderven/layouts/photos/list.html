@@ -20,7 +20,7 @@
   </section>
 
   {{ if gt .Paginator.TotalPages 1 }}
-  {{ template "_internal/pagination.html" . }}
+  {{ partial "pagination.html" . }}
   {{ end }}
 </article>
 {{ end }}

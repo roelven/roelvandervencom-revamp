@@ -23,19 +23,6 @@
   </aside>
 </section>
 
-<section class="home-ways wrap" id="work">
-  <h2 class="kicker-title">Three ways in</h2>
-  <div class="grid-3">
-    {{ range $d.ways }}
-    <article class="card">
-      <p class="mono-small">{{ .kicker }}</p>
-      <h3>{{ .title }}</h3>
-      <p>{{ .text }}</p>
-    </article>
-    {{ end }}
-  </div>
-</section>
-
 <section class="home-built wrap" id="built">
   <div class="section-head">
     <h2 class="section-title">{{ $d.built.title }}<span class="dot">.</span></h2>
@@ -113,7 +100,6 @@
     </div>
     {{ end }}
   </div>
-  <p><a class="link-arrow" href="{{ "/now/" | relURL }}">More on the /now page →</a></p>
 </section>
 
 <section class="home-offclock wrap">

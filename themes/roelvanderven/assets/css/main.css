@@ -392,60 +392,44 @@ pre code {
 }
 
 /* ===== Pagination ===== */
-.pagination {
+.pager {
   margin-top: var(--space-xxl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--space-sm);
-  list-style: none;
-  padding: 0;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
 }
-
-.pagination li {
-  list-style: none;
-  margin: 0;
-}
-
-.pagination a,
-.pagination span {
-  display: inline-block;
-  min-width: 40px;
-  height: 40px;
-  padding: var(--space-sm);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+.pager-pages { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.pager-pages li { margin: 0; }
+.pager-num, .pager-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 999px;
   color: var(--color-text);
-  text-align: center;
-  line-height: 24px;
-  text-decoration: none;
-  transition: all 0.2s ease;
 }
-
-.pagination a:hover {
-  text-decoration: none;
-  background: var(--color-accent);
-  color: white;
-  border-color: var(--color-accent);
+.pager-num:hover { background: var(--color-surface); text-decoration: none; color: var(--color-text); }
+.pager-num.is-current { background: var(--color-text); color: #fff; }
+.pager-gap { color: var(--color-text-secondary); min-width: 20px; }
+.pager-step {
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--color-text);
+  white-space: nowrap;
 }
-
-.pagination .active {
-  font-weight: 600;
-}
-
-.pagination .active a,
-.pagination .active span {
-  background: var(--color-accent);
-  color: white;
-  border-color: var(--color-accent);
-}
-
-.pagination .disabled a,
-.pagination .disabled span {
-  color: var(--color-text-secondary);
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
+.pager-step:hover { background: var(--color-text); color: #fff; text-decoration: none; }
+.pager-step.is-off { border-color: var(--color-border); color: var(--color-text-secondary); }
+@media (max-width: 480px) {
+  .pager { flex-wrap: wrap; justify-content: center; }
+  .pager-pages { order: -1; width: 100%; justify-content: center; }
 }
 
 /* ===== Page Header ===== */
