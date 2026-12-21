@@ -28,3 +28,7 @@ On the side I'm building [Giltiq](https://giltiq.de), a small B2B service for va
 AI is still front and center, and it has moved from something I use at work to something I live with. At home I run a few agents that handle scripts, [prototypes and household admin over Telegram](https://roelvanderven.com/posts/i-gave-three-ai-agents-their-own-personalities/), with mixed results. Currently I'm also turning an old 11" MacBook Air into a Linux machine that agents are allowed to reshape, interface included, just to see what a computer feels like when it adapts to you instead of the other way around.
 
 I'm looking for new speaking opportunities, especially on what AI changes about product work and what it doesn't. If you're organizing something and think I could contribute, let me know!
+
+---
+
+Inspired by [Derek Sivers](https://nownownow.com/about).
