@@ -9,23 +9,22 @@ slug: "now"
 image: "/images/now-wild-garlic.jpeg"
 ---
 
-*Last updated: April 2026*
+*Last updated: December 2026*
 
-This is a /now page. A snapshot of what's going on, what I'm thinking about, and what I'm enjoying. It changes. That's the point.
+This is a /now page. A snapshot of what's going on, what I'm thinking about, and what I'm enjoying. I'm trying to keep it mostly up to date!
 
 ### Life
-Pollen season has been brutal this year. I don't know if it's the climate, the birch trees, or just my imagination, but everything hit harder and earlier than usual. The good news: it should be almost over. The bad news: I said that last week too.
-On a brighter note, we went foraging for wild garlic recently and came home with a ridiculous haul. Most of it became pesto, but I also fermented a batch to see what happens. Foraging is one of those activities that makes you pay attention to what's actually growing around you, which is a good counterweight to staring at screens all day.
+
+It's getting dark in Brandenburg, which complicates going for a run in the early morning because the boars will still be out. Lately the weekends are slower: cleaning up now that much of the renovations are done, and making a real effort to recover from the week. I’m noticing we’re all tired but looking forward to the Christmas break!
 
 ### Work
-Work is in a good place. I'm on Spotify's User Platform, and the people around me are brilliant. We're creating the space we need to figure out genuinely complicated problems in the user authorization space, which is the kind of work I find most rewarding: ambiguous, technical, and consequential.
+
+Having fun at User Platform at Spotify, which crosses into many interesting areas. The work is the kind I like most: ambiguous, technical, and really impactful, with an excellent team of great humans.
+
+On the side I'm building [Giltiq](https://giltiq.de), a small B2B service for validating EU VAT IDs. It's a deliberately boring problem, because my focus is on creating a proposition that is agent-first. Can an AI agent sign up for this and use the product successfully? It's an interesting challenge.
 
 ### AI
-AI is front and center for me right now, both professionally and personally. The pace of development is unlike anything I've experienced in two decades of working in tech, and I find myself experimenting and applying things in real time rather than observing from a distance. I'm looking for speaking opportunities on the topic. If you're organizing something and think I could contribute, reach out.
 
-### Always
-Music. Sourdough. Runs in the woods. Some things are constants.
+AI is still front and center, and it has moved from something I use at work to something I live with. At home I run a few agents that handle scripts, [prototypes and household admin over Telegram](https://roelvanderven.com/posts/i-gave-three-ai-agents-their-own-personalities/), with mixed results. Currently I'm also turning an old 11" MacBook Air into a Linux machine that agents are allowed to reshape, interface included, just to see what a computer feels like when it adapts to you instead of the other way around.
 
----
-
-Inspired by [Derek Sivers](https://nownownow.com/about).
+I'm looking for new speaking opportunities, especially on what AI changes about product work and what it doesn't. If you're organizing something and think I could contribute, let me know!
