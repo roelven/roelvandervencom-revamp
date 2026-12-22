@@ -24,6 +24,7 @@
       {{- with .Site.Params.mastodon }},
       "sameAs": [
         {{ . }},
+        {{ $.Site.Params.x }},
         {{ $.Site.Params.github }},
         {{ $.Site.Params.linkedin }}
       ]
