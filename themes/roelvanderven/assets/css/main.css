@@ -1014,3 +1014,11 @@ picture:has(.photo-full-bleed) {
   margin: 0;
   border-radius: 100px;
 }
+
+/* Say hello block, shared footer */
+.site-footer .home-contact {
+  color: var(--color-text);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+.site-footer .home-contact .btn { color: #fff; text-decoration: none; }
