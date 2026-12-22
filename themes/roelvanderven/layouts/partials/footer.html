@@ -1,4 +1,10 @@
 <footer class="site-footer">
+  {{ with site.Data.home.contact }}
+  <section class="home-contact wrap">
+    <h2 class="contact-title">{{ .title }}<span class="dot">.</span></h2>
+    <a class="btn btn-dark" href="mailto:{{ .email }}">{{ .email }}</a>
+  </section>
+  {{ end }}
   <div class="wrap">
     <nav class="footer-archive" aria-label="Archive">
       <span class="mono-small">archive</span>
