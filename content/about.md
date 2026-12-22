@@ -20,7 +20,7 @@ Before Spotify I worked at Styla, tape.tv and SoundCloud, built web products for
 
 ## Hacker habits
 
-I like to run my own infrastructure, it helps me understand how things work: at home I run a homelab with Proxmox, Docker and Home Assistant, and that stack actually hosts this website. When things work well, I try to write them down here. Check [Teach AI to write like you](/posts/teach-ai-to-write-like-you/), and [the agents that run my project board](/posts/how-i-made-my-project-board-talk-to-my-ai-agents/).
+I like to run my own infrastructure, it helps me understand how things work: at home I run a homelab with Proxmox, Docker and Home Assistant, and that stack actually hosts this website. When things work well, I try to write them down here. Check [Teach AI to write like you](/posts/teach-ai-to-write-like-you/), and [the agents that run my project board](/posts/how-i-made-my-project-board-talk-to-my-ai-agents/). More in the same spirit: [I gave three AI agents their own personalities](/posts/i-gave-three-ai-agents-their-own-personalities/) and [This meeting could have been a prompt](/posts/this-meeting-could-have-been-a-prompt/).
 
 ## What makes me tick
 
