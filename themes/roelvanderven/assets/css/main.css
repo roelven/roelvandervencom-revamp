@@ -1022,3 +1022,5 @@ picture:has(.photo-full-bleed) {
   padding-bottom: var(--space-xl);
 }
 .site-footer .home-contact .btn { color: #fff; text-decoration: none; }
+.talk-card div p.talk-slides { margin: var(--space-sm) 0 0; font-size: 0.9375rem; }
+.talk-card p.talk-slides a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
