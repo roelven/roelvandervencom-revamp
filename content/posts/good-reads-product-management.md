@@ -7,7 +7,7 @@ type: article
 slug: "good-reads-product-management"
 ---
 
-A while ago [I selected a bunch of articles](http://roelvanderven.com/good-reads-february-2013) that have impressed or inspired me and I thought would be useful sharing. At that time I figured I could regularly post an article with resourceful or inspiring articles but I didn’t realise I needed the time to read them all myself and let them sink in so I could think about the actual value. Starting with this post I want to theme this series with a certain topic, which helps me to maintain the quality of this series but also enables me to create a valuable resource of knowledge and learnings that will hopefully be useful for you as well.
+A while ago [I selected a bunch of articles](http://roelvanderven.com/posts/good-reads-february-2013/) that have impressed or inspired me and I thought would be useful sharing. At that time I figured I could regularly post an article with resourceful or inspiring articles but I didn’t realise I needed the time to read them all myself and let them sink in so I could think about the actual value. Starting with this post I want to theme this series with a certain topic, which helps me to maintain the quality of this series but also enables me to create a valuable resource of knowledge and learnings that will hopefully be useful for you as well.
 
 Product Management
 ------------------
