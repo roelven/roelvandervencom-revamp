@@ -62,6 +62,7 @@ enableGitInfo = false
 
   # Social links
   mastodon = "https://social.lol/@roel"
+  x = "https://x.com/roelven"
   github = "https://github.com/roelven"
   linkedin = "https://www.linkedin.com/in/roel-van-der-ven/"
 

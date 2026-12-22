@@ -13,6 +13,7 @@
 <!-- Fediverse -->
 <meta name="fediverse:creator" content="@roel@social.lol">
 {{ with .Site.Params.mastodon }}<link rel="me" href="{{ . }}">{{ end }}
+{{ with .Site.Params.x }}<link rel="me" href="{{ . }}">{{ end }}
 {{ with .Site.Params.github }}<link rel="me" href="{{ . }}">{{ end }}
 {{ with .Site.Params.linkedin }}<link rel="me" href="{{ . }}">{{ end }}
 
