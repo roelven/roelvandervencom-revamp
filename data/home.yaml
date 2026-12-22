@@ -5,8 +5,8 @@ hero:
   eyebrow: "Roel van der Ven · Product at Spotify · Berlin"
   headline: "I lead teams through platform & AI problems nobody has a playbook for yet"
   lede: "Twenty years building for the web, the last nine at Spotify. I lead product for consumer authorization, used by four departments, and the AI practice for User Platform across six teams."
-  photo: "images/photos/running-on-frozen-lake-berlin.jpeg"
-  photo_alt: "Roel van der Ven running on a frozen lake in Berlin"
+  photo: "images/photos/roel-portrait.jpeg"
+  photo_alt: "Portrait of Roel van der Ven in a red cap and sunglasses, standing by the water"
   card:
     - label: "day"
       text: "Product strategy for who gets access to what at Spotify, across markets, plans and ages."
@@ -17,7 +17,7 @@ hero:
 
 built:
   title: "Things you can try"
-  intro: "Small, working things I built. Open them, poke at them."
+  intro: "Small, working things I built. Have a look, try them out."
   items:
     - name: "Giltiq"
       url: "https://giltiq.de"
@@ -33,7 +33,7 @@ built:
       text: "A command-line interface for Planka, for your shell or the agent of your choice."
 
 smaller:
-  title: "Things I made smaller"
+  title: "I like to make things smaller"
   note: "Most of my best work is subtraction: fewer flags, fewer systems, fewer people who need to ask for help."
   stats:
     - from: "57"
@@ -54,7 +54,7 @@ smaller:
     - "2010 SoundCloud"
     - "2014 tape.tv"
     - "2015 Styla"
-  timeline_now: "2017 Spotify, still here"
+  timeline_now: "2017 Spotify"
 
 writing:
   title: "Lately on my mind"
@@ -66,6 +66,8 @@ talk:
   eyebrow: "On stage · When Roles Blur, Berlin, 2025"
   title: "When AI ships faster than people can trust it"
   text: "Why AI scales output much faster than it scales trust or coherence in products used by millions, and what teams can do about that gap."
+  slides_url: "/talks/when-roles-blur-slides.pdf"
+  slides_label: "Read the slides (PDF)"
   button: "Invite me to speak"
 
 now:

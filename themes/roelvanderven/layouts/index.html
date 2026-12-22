@@ -85,6 +85,7 @@
       <p class="eyebrow">{{ $d.talk.eyebrow }}</p>
       <h2>{{ $d.talk.title }}</h2>
       <p>{{ $d.talk.text }}</p>
+      {{ with $d.talk.slides_url }}<p class="talk-slides"><a href="{{ . }}">{{ $d.talk.slides_label }}</a></p>{{ end }}
     </div>
     <a class="btn btn-dark" href="mailto:{{ $d.contact.email }}?subject=Speaking">{{ $d.talk.button }}</a>
   </div>
