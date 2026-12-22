@@ -1,6 +1,8 @@
 ---
 title: "About"
 hideMeta: true
+aliases:
+  - /posts/about-roel/
 ---
 
 <img src="https://img.roelven.com/avatar-30scomic-roel-web-20260413-QvRwO.jpg" alt="Roel van der Ven" class="about-avatar">

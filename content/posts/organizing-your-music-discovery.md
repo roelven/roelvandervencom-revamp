@@ -10,12 +10,12 @@ slug: "organizing-your-music-discovery"
 I like music a lot. I enjoy listening to it, let it grow on me, let it define me for that moment. Maybe I build up a connection to a certain song because of my mood, or because of the memories I’ve attached to it over time. Discovering music has changed a lot the last years. There are great online services helping you find amazing gems from all over the globe. But I realized one thing: this whole thing around timing and newness of music is slowly fading away. It’s not important anymore if you discover this band right after they released their new EP, or if you heard that song on the radio the first day it aired. Here are a bunch of music discovery services I use myself in no particular order:
 
 *   [The Hype Machine](http://hypem.com/)
-*   [This is My Jam](http://thisismyjam.com/)
+*   [This is My Jam](https://web.archive.org/web/20221219040328/https://www.thisismyjam.com/)
 *   [SoundCloud](http://soundcloud.com/)
 *   [Last.fm](http://last.fm/)
 *   [Songkick](http://songkick.com/)
 *   [Tumblr](http://tumblr.com/)
-*   [Grooveshark](http://grooveshark.com/)
+*   [Grooveshark](https://web.archive.org/web/20241218032251/http://grooveshark.com/)
 *   [Spotify](http://spotify.com/)
 
 Music discovery has become more personal. It became more important to people when they heard a song for the first time, rather then when it was released. A great thing about this is that you can send a rather old song to a friend, but you’ll possibly spark a precious memory or give him/her something new. The song will then grow on that person from then on and it will be perceived as something new. It has become quite hard to keep discovering interesting music, simply because the internet has become quite good at making music accessible. There is just too much out there!
@@ -28,7 +28,7 @@ I’ve slowly started to organize my music consumption and discovery, but I wond
 1\. Discovery
 -------------
 
-I discover a song or an album on [SoundCloud](https://soundcloud.com/mightyoaksmusic/rainier),  [Thisismyjam](http://www.thisismyjam.com/bwhitman/_4ohif43), or a [friend sends me a link](http://open.spotify.com/album/2lwyy2OFXetxZy2ginhv5I). I’ll add the song to my Spotify queue or play it directly. If it’s a SoundCloud link or a song on Thisismyjam, I’ll try to find the song on Spotify. I know, with all these different services it often happens something is not in the Spotify catalogue yet, in that case I bookmark or like it on that respective platform or service.
+I discover a song or an album on [SoundCloud](https://soundcloud.com/mightyoaksmusic/rainier),  Thisismyjam, or a [friend sends me a link](http://open.spotify.com/album/2lwyy2OFXetxZy2ginhv5I). I’ll add the song to my Spotify queue or play it directly. If it’s a SoundCloud link or a song on Thisismyjam, I’ll try to find the song on Spotify. I know, with all these different services it often happens something is not in the Spotify catalogue yet, in that case I bookmark or like it on that respective platform or service.
 
 2\. Save to remember
 --------------------
@@ -52,4 +52,4 @@ When an album does grow on me or I want to save it for later, I add it to my “
 5\. Rinse and repeat
 --------------------
 
-Music comes and goes. The first playlist shrinks and grows, helps me to keep track of my discoveries. The second list keeps growing, enriching my musical history. Of course not everything I’ve ever listened to is in there, for that there’s my [listening history at Last.fm](http://www.last.fm/user/Roelven/library). This has been the way I’ve been handling my music discovery, but I know it might not be ideal. There is still no default resource to find all the music you want and I know my method is quite Spotify-centered. [Why don’t you add me on there](http://open.spotify.com/user/roelven) to share a song or two? You can also find me on [Hypem](http://hypem.com/Roelven), [Thisismyjam](http://www.thisismyjam.com/roelven) and [SoundCloud](http://soundcloud.com/roelven). How do you handle your music consumption? Do you have any suggestions or recommendations? Please share them in the comments!
+Music comes and goes. The first playlist shrinks and grows, helps me to keep track of my discoveries. The second list keeps growing, enriching my musical history. Of course not everything I’ve ever listened to is in there, for that there’s my [listening history at Last.fm](http://www.last.fm/user/Roelven/library). This has been the way I’ve been handling my music discovery, but I know it might not be ideal. There is still no default resource to find all the music you want and I know my method is quite Spotify-centered. [Why don’t you add me on there](http://open.spotify.com/user/roelven) to share a song or two? You can also find me on [Hypem](http://hypem.com/Roelven), [Thisismyjam](https://web.archive.org/web/20220706015839/https://www.thisismyjam.com/roelven) and [SoundCloud](http://soundcloud.com/roelven). How do you handle your music consumption? Do you have any suggestions or recommendations? Please share them in the comments!

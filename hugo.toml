@@ -57,7 +57,7 @@ enableGitInfo = false
 
 # Site parameters
 [params]
-  description = "Personal website of Roel van der Ven - Product Manager, technologist, and bread baker."
+  description = "Roel van der Ven, Product at Spotify in Berlin. I lead teams through platform & AI problems nobody has a playbook for yet."
   author = "Roel van der Ven"
 
   # Social links

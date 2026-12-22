@@ -7,7 +7,7 @@ type: article
 slug: "mailchimp-publishes-study-mobile-email"
 ---
 
-Today [MailChimp](http://mailchimp.com/), the cool kids who know email over at Atlanta, have released a study: [Email on Mobile Devices](http://mailchimp.com/resources/guides/email-on-mobile-devices/?utm_source=Roelvanderven.com&utm_campaign=05ee013c3a-v7_2_Mobile_Mandrill6_19_2012&utm_medium=website). While working on an email project over at SoundCloud, I’ve seen some other companies doing some efforts to display their transactional emails nicely on mobile. Then [Campaign Monitor](http://www.campaignmonitor.com/) published a blogpost on [how to make Twitters email notifications compatible on mobile](http://www.campaignmonitor.com/blog/post/3744/twitter-5-minute-email-notification-mobile-makeover/). This proved my gut feeling, but I didn’t had the numbers.
+Today [MailChimp](http://mailchimp.com/), the cool kids who know email over at Atlanta, have released a study: [Email on Mobile Devices](http://mailchimp.com/resources/guides/email-on-mobile-devices/?utm_source=Roelvanderven.com&utm_campaign=05ee013c3a-v7_2_Mobile_Mandrill6_19_2012&utm_medium=website). While working on an email project over at SoundCloud, I’ve seen some other companies doing some efforts to display their transactional emails nicely on mobile. Then [Campaign Monitor](http://www.campaignmonitor.com/) published a blogpost on [how to make Twitters email notifications compatible on mobile](https://web.archive.org/web/20140428165505/http://www.campaignmonitor.com:80/blog/post/3744/twitter-5-minute-email-notification-mobile-makeover/). This proved my gut feeling, but I didn’t had the numbers.
 
 Summary
 -------
