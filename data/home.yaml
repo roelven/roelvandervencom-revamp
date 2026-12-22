@@ -38,7 +38,7 @@ smaller:
   stats:
     - from: "57"
       to: "4"
-      text: "configuration flags needed for a global feature launch at Spotify"
+      text: "configuration flags needed for launching a feature to 700 million users at Spotify"
     - from: "3"
       to: "1"
       text: "legacy metadata systems merged into one platform, now behind 20,000 data endpoints"
