@@ -1,11 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $desc := .Site.Params.description -}}
-{{- if .Description }}{{ $desc = .Description }}{{ else if and .IsPage (eq .Section "posts") }}{{ with .Summary | plainify | htmlUnescape | strings.TrimSpace }}{{ $desc = . | truncate 160 }}{{ end }}{{ end -}}
+{{- $desc := partial "meta-description.html" . -}}
+{{- $pageTitle := partial "page-title.html" . -}}
 {{- $homeTitle := "Roel van der Ven, Product at Spotify, Berlin" -}}
 {{- $ogDefault := resources.Get "images/photos/running-on-frozen-lake-berlin.jpeg" -}}
-<title>{{ if .IsHome }}{{ $homeTitle }}{{ else if .Params.seoTitle }}{{ .Params.seoTitle }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ $homeTitle }}{{ else if .Params.seoTitle }}{{ .Params.seoTitle }}{{ else }}{{ $pageTitle }} - {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
+
+<!-- Keep single-item tag pages out of the index (also dropped from sitemap.xml) -->
+{{ if and (eq .Kind "term") (lt (len .Pages) 2) }}<meta name="robots" content="noindex,follow">{{ end }}
 
 <!-- Canonical URL -->
 <link rel="canonical" href="{{ .Permalink }}">
@@ -18,7 +21,7 @@
 {{ with .Site.Params.linkedin }}<link rel="me" href="{{ . }}">{{ end }}
 
 <!-- Open Graph -->
-<meta property="og:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ $pageTitle }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:description" content="{{ $desc }}">
@@ -26,7 +29,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ $pageTitle }}{{ end }}">
 <meta name="twitter:description" content="{{ $desc }}">
 {{ with .Params.image }}{{ $twPath := strings.TrimPrefix "/" . }}{{ with resources.Get $twPath }}{{ $twImg := .Resize "1200x webp" }}<meta name="twitter:image" content="{{ $twImg.Permalink }}">{{ else }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}{{ else }}{{ with $ogDefault }}<meta name="twitter:image" content="{{ (.Resize "1200x webp").Permalink }}">{{ end }}{{ end }}
 

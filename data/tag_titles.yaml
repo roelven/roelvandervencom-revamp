@@ -1,0 +1,9 @@
+# Display names for tags whose auto-titlecased form is wrong ("Ai", "Mcp").
+ai: "AI"
+mcp: "MCP"
+gdpr: "GDPR"
+uk: "UK"
+tape-tv: "Tape.tv"
+soundcloud: "SoundCloud"
+instagram: "Instagram"
+planka: "Planka"

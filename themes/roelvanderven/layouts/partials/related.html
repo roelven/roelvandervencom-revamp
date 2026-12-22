@@ -1,0 +1,19 @@
+{{- /* "Keep reading": related by tags, topped up with the newest posts. Posts only. */ -}}
+{{- $self := . -}}
+{{- $picked := slice -}}
+{{- range first 3 (where (where (.Site.RegularPages.Related .) "Section" "posts") "Params.excludeFromFeed" "ne" true) -}}{{- if ne .RelPermalink $self.RelPermalink }}{{ $picked = $picked | append . }}{{ end -}}{{- end -}}
+{{- if lt (len $picked) 3 -}}
+  {{- range first 8 (where (where site.RegularPages "Section" "posts") "Params.excludeFromFeed" "ne" true) -}}
+    {{- if and (lt (len $picked) 3) (ne .RelPermalink $self.RelPermalink) (not (in $picked .)) }}{{ $picked = $picked | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $picked }}
+<nav class="related-posts" aria-label="Keep reading">
+  <h2 class="related-title">Keep reading</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

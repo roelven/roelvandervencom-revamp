@@ -32,5 +32,6 @@
     <a href="{{ . }}" class="external-link">Discuss on Mastodon →</a>
   </div>
   {{ end }}
+  {{ if and (eq .Section "posts") (not .Params.hideMeta) }}{{ partial "related.html" . }}{{ end }}
 </article>
 {{ end }}

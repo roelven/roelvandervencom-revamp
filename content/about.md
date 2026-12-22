@@ -1,10 +1,11 @@
 ---
 title: "About Roel van der Ven"
-seoTitle: "Roel van der Ven, Product at Spotify, Berlin"
+seoTitle: "About Roel van der Ven, Product at Spotify in Berlin"
 description: "Roel van der Ven does product at Spotify in Berlin. Platform and AI problems, a developer's mindset and a habit of making things simpler."
 hideMeta: true
 aliases:
   - /posts/about-roel/
+lastmod: 2026-12-22
 ---
 
 {{< about-photo >}}
