@@ -8,12 +8,18 @@
   {{- end -}}
 {{- end -}}
 {{- with $picked }}
-<nav class="related-posts" aria-label="Keep reading">
-  <h2 class="related-title">Keep reading</h2>
-  <ul>
+<aside class="related-posts" aria-labelledby="keep-reading">
+  <h2 class="related-title" id="keep-reading">Keep reading<span class="dot">.</span></h2>
+  <ul class="related-list">
     {{- range . }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></li>
+    <li>
+      <a class="related-item" href="{{ .RelPermalink }}">
+        <time class="related-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+        <span class="related-name">{{ .Title }}</span>
+        <span class="related-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
     {{- end }}
   </ul>
-</nav>
+</aside>
 {{- end }}
