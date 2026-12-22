@@ -1,0 +1,4 @@
+{{- /* Display title: fixes tag names such as "Ai" -> "AI" via data/tag_titles.yaml */ -}}
+{{- $t := .Title -}}
+{{- if eq .Kind "term" -}}{{- with index site.Data.tag_titles .Data.Term -}}{{- $t = . -}}{{- end -}}{{- end -}}
+{{- $t -}}

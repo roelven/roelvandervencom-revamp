@@ -1,0 +1,22 @@
+{{- /* Description chain: explicit > page summary > kind-specific fallback > site default */ -}}
+{{- $desc := "" -}}
+{{- $title := partial "page-title.html" . -}}
+{{- if .Description -}}
+  {{- $desc = .Description -}}
+{{- else if and .IsPage (in (slice "posts" "photos" "stills") .Section) -}}
+  {{- $sum := .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- if $sum -}}{{- $desc = $sum | truncate 160 -}}
+  {{- else -}}{{- $desc = printf "%s. From the photo and stills archive of Roel van der Ven, Product at Spotify in Berlin." (strings.TrimRight "." (.Title | plainify)) -}}{{- end -}}
+{{- else if eq .Kind "term" -}}
+  {{- $n := len .Pages -}}
+  {{- $desc = printf "%d %s tagged %s on the site of Roel van der Ven, Product at Spotify in Berlin." $n (cond (eq $n 1) "item" "items") $title -}}
+{{- else if and (eq .Kind "section") (eq .Section "posts") -}}
+  {{- $desc = "Writing by Roel van der Ven: AI agents, product work at Spotify, building with MCP, and notes from twenty years on the web." -}}
+{{- else if and (eq .Kind "section") (eq .Section "photos") -}}
+  {{- $desc = "Photos by and of Roel van der Ven in Berlin and elsewhere: bread, bikes, running and old office parties." -}}
+{{- else if and (eq .Kind "section") (eq .Section "stills") -}}
+  {{- $desc = "Screenshots from films and series that Roel van der Ven likes, collected in one place." -}}
+{{- else -}}
+  {{- $desc = .Site.Params.description -}}
+{{- end -}}
+{{- $desc -}}

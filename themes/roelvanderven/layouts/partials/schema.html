@@ -1,22 +1,31 @@
-{{/* WebSite + Person schema on every page */}}
+{{/*
+  Full WebSite + Person entity on home and /about/ only. Other pages carry a
+  small author reference plus breadcrumbs, so the entity is defined in one place.
+*/}}
+{{- $base := .Site.BaseURL -}}
+{{- $personID := print $base "#person" -}}
+{{- $portrait := absURL "images/photos/roel-portrait.jpeg" -}}
+{{- $isAbout := and .IsPage (eq .RelPermalink "/about/") -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {{- if or .IsHome $isAbout }}
     {
       "@type": "WebSite",
+      "@id": {{ print $base "#website" }},
       "name": {{ .Site.Title }},
-      "url": {{ .Site.BaseURL }},
+      "url": {{ $base }},
       "description": {{ .Site.Params.description }},
-      "author": {
-        "@id": {{ print .Site.BaseURL "#person" }}
-      }
+      "author": { "@id": {{ $personID }} }
     },
     {
       "@type": "Person",
-      "@id": {{ print .Site.BaseURL "#person" }},
+      "@id": {{ $personID }},
       "name": {{ .Site.Params.author }},
-      "url": {{ .Site.BaseURL }},
+      "alternateName": ["Roel van de Ven", "Roel van der Veen"],
+      "url": {{ $base }},
+      "image": {{ $portrait }},
       "description": "Product at Spotify",
       "worksFor": { "@type": "Organization", "name": "Spotify", "url": "https://www.spotify.com/" },
       "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
@@ -30,28 +39,55 @@
       ]
       {{- end }}
     }
+    {{- else }}
+    {
+      "@type": "Person",
+      "@id": {{ $personID }},
+      "name": {{ .Site.Params.author }},
+      "url": {{ $base }}
+    }
+    {{- end }}
+    {{- if $isAbout }},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ print .Permalink "#profile" }},
+      "url": {{ .Permalink }},
+      "name": {{ .Title }},
+      "mainEntity": { "@id": {{ $personID }} },
+      "isPartOf": { "@id": {{ print $base "#website" }} }
+    }
+    {{- end }}
     {{- if and .IsPage (eq .Section "posts") }},
     {
       "@type": "BlogPosting",
       "headline": {{ .Title }},
       "url": {{ .Permalink }},
       "datePublished": {{ .Date.Format "2006-01-02" }},
-      {{- with .Lastmod }}
-      "dateModified": {{ .Format "2006-01-02" }},
-      {{- end }}
-      {{- with .Description }}
-      "description": {{ . }},
-      {{- end }}
+      "dateModified": {{ .Lastmod.Format "2006-01-02" }},
+      "description": {{ partial "meta-description.html" . }},
       {{- with .Params.tags }}
       "keywords": {{ . }},
       {{- end }}
-      "author": {
-        "@id": {{ print $.Site.BaseURL "#person" }}
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": {{ $.Permalink }}
-      }
+      {{- with .Params.image }}
+      "image": {{ . | absURL }},
+      {{- else }}
+      "image": {{ $portrait }},
+      {{- end }}
+      "author": { "@id": {{ $personID }} },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ .Permalink }} }
+    }
+    {{- end }}
+    {{- if not .IsHome }},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ $base }} }
+        {{- $pos := 2 }}
+        {{- range .Ancestors.Reverse }}{{ if not .IsHome }},
+        { "@type": "ListItem", "position": {{ $pos }}, "name": {{ partial "page-title.html" . }}, "item": {{ .Permalink }} }
+        {{- $pos = add $pos 1 }}{{ end }}{{ end }},
+        { "@type": "ListItem", "position": {{ $pos }}, "name": {{ partial "page-title.html" . }}, "item": {{ .Permalink }} }
+      ]
     }
     {{- end }}
   ]

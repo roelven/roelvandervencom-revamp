@@ -1024,3 +1024,10 @@ picture:has(.photo-full-bleed) {
 .site-footer .home-contact .btn { color: #fff; text-decoration: none; }
 .talk-card div p.talk-slides { margin: var(--space-sm) 0 0; font-size: 0.9375rem; }
 .talk-card p.talk-slides a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Related posts */
+.related-posts { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid currentColor; border-top-color: rgba(127,127,127,.3); }
+.related-posts .related-title { font-size: 1rem; margin: 0 0 .75rem; }
+.related-posts ul { list-style: none; margin: 0; padding: 0; }
+.related-posts li { margin: .4rem 0; }
+.related-posts time { opacity: .6; font-size: .85em; margin-left: .5em; }
