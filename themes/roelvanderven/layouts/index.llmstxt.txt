@@ -3,7 +3,7 @@
 
 > {{ .Site.Params.description }}
 
-{{ with $about }}{{ .RawContent | replaceRE `<[^>]+>` "" | replaceRE `\n{3,}` "\n\n" | strings.TrimSpace }}{{ end }}
+{{ with $about }}{{ .RawContent | replaceRE `\{\{<.*?>\}\}` "" | replaceRE `<[^>]+>` "" | replaceRE `\n{3,}` "\n\n" | strings.TrimSpace }}{{ end }}
 
 ## Site Sections
 
