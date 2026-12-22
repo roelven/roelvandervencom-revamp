@@ -4,7 +4,7 @@
 {{- if .Description }}{{ $desc = .Description }}{{ else if and .IsPage (eq .Section "posts") }}{{ with .Summary | plainify | htmlUnescape | strings.TrimSpace }}{{ $desc = . | truncate 160 }}{{ end }}{{ end -}}
 {{- $homeTitle := "Roel van der Ven, Product at Spotify, Berlin" -}}
 {{- $ogDefault := resources.Get "images/photos/running-on-frozen-lake-berlin.jpeg" -}}
-<title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ $homeTitle }}{{ else if .Params.seoTitle }}{{ .Params.seoTitle }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 
 <!-- Canonical URL -->

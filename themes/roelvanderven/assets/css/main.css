@@ -998,3 +998,19 @@ picture:has(.photo-full-bleed) {
 
 /* Long URLs in photo and cameo captions must wrap, or they widen the page on mobile */
 .photo-card, .cameo-card, .cameo-content, .post-content { overflow-wrap: anywhere; min-width: 0; }
+
+.post-content .about-photo {
+  float: right;
+  width: 200px;
+  height: 200px;
+  margin: 0 0 var(--space-md) var(--space-xl);
+}
+
+.post-content .about-photo img,
+.post-content .about-photo picture img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 100px;
+}
