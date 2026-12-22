@@ -26,9 +26,9 @@ This list resembles a collection of articles I’ve read the last 4 months, some
 Required reading
 ----------------
 
-A couple of weeks ago my co-worker [Matas](https://twitter.com/matas) shared a [readlist](http://readlists.com/87240ede/) which should definitely be part of this article. It was derived from [this post by Robert Lenne](http://robertlenne.com/requiredreading/), who is head of design at Artsy.
+A couple of weeks ago my co-worker [Matas](https://twitter.com/matas) shared a [readlist](https://web.archive.org/web/20160315053922/http://readlists.com/87240ede/) which should definitely be part of this article. It was derived from [this post by Robert Lenne](https://web.archive.org/web/20260610064616/http://robertlenne.com/requiredreading/), who is head of design at Artsy.
 
 Product Weekly
 --------------
 
-If you are interested in more things to read around product management; my friend [Niko Felger](https://twitter.com/nfelger) is running a newsletter called Product Weekly, which selects a few of the most interesting articles related to product management and development every week. [Sign up here](http://twitter.us7.list-manage1.com/subscribe?u=b3c6caa291f809b39c8a23137&id=e2628c2d3c). But wait! If you know of some links that are worth sharing you can [submit them to Niko as well using this form](https://docs.google.com/a/roelvanderven.com/forms/d/16lJnEOauoMeaFlGuPGkSwLfccr-lDzOJcgoANNnfxu4/viewform). I hope you enjoy this article, if you have any recommendations please [send them over on Twitter](https://twitter.com/roelven). Thanks!
+If you are interested in more things to read around product management; my friend [Niko Felger](https://twitter.com/nfelger) is running a newsletter called Product Weekly, which selects a few of the most interesting articles related to product management and development every week. [Sign up here](https://web.archive.org/web/20160316172132/http://twitter.us7.list-manage1.com/subscribe?u=b3c6caa291f809b39c8a23137&id=e2628c2d3c). But wait! If you know of some links that are worth sharing you can [submit them to Niko as well using this form](https://docs.google.com/a/roelvanderven.com/forms/d/16lJnEOauoMeaFlGuPGkSwLfccr-lDzOJcgoANNnfxu4/viewform). I hope you enjoy this article, if you have any recommendations please [send them over on Twitter](https://twitter.com/roelven). Thanks!

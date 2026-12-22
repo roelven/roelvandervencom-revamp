@@ -26,7 +26,7 @@ Besides attention, the monopolies capitalize on content. Who has the most pictur
 My content is my own
 --------------------
 
-This website will be my go-to place for all of the content that I have created, or that includes a mention or my face. It's a work in progress and I'll probably never finish. But while I'm at it, I'll document my progress and experiences. It was already a while ago when [Noortje](https://noortjeoffreins.nl/) was inspired by this post: "[Go back to Blogging](http://katrinhuth.de/blog/2016/03/gobacktoblogging/)". [Ktinka](http://katrinhuth.de/blog/) spotted it too, albeit focused on blogging, the message is the same: own your own content. Thanks for the nudge Ktinka, this is my version of that!
+This website will be my go-to place for all of the content that I have created, or that includes a mention or my face. It's a work in progress and I'll probably never finish. But while I'm at it, I'll document my progress and experiences. It was already a while ago when [Noortje](https://noortjeoffreins.nl/) was inspired by this post: "[Go back to Blogging](https://web.archive.org/web/20190823164018/https://katrinhuth.de/blog/2016/03/gobacktoblogging/)". [Ktinka](https://web.archive.org/web/20191017013637/http://katrinhuth.de/blog/) spotted it too, albeit focused on blogging, the message is the same: own your own content. Thanks for the nudge Ktinka, this is my version of that!
 
 A place to call home
 --------------------
